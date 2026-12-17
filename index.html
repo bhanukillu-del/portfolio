@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101411">
+  <meta name="description" content="The portfolio of Killu Bhanu Prasad, Forward Deployed Engineer.">
+  <title>Killu Bhanu Prasad — Forward Deployed Engineer</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #101411;
+      --surface: #171d19;
+      --text: #f0f3ed;
+      --muted: #a4afa5;
+      --accent: #c2f078;
+      --line: rgba(240, 243, 237, 0.13);
+      --width: 1080px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 82% 10%, rgba(119, 160, 79, 0.12), transparent 34rem),
+        var(--background);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .wrap {
+      width: min(var(--width), calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    .topbar {
+      min-height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    nav a {
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: color 160ms ease;
+    }
+
+    nav a:hover,
+    nav a:focus-visible {
+      color: var(--accent);
+    }
+
+    .hero {
+      min-height: 630px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(250px, 0.85fr);
+      align-items: center;
+      gap: 48px;
+      padding-block: 92px 110px;
+    }
+
+    .hero-content {
+      min-width: 0;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin: 0 0 25px;
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 25px;
+      height: 1px;
+      background: currentColor;
+      content: "";
+    }
+
+    h1,
+    h2,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 820px;
+      margin-bottom: 25px;
+      font-size: clamp(3.2rem, 7vw, 6rem);
+      font-weight: 600;
+      letter-spacing: -0.075em;
+      line-height: 1.02;
+    }
+
+    h1 span {
+      color: var(--accent);
+    }
+
+    .hero-copy {
+      max-width: 590px;
+      margin-bottom: 35px;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2vw, 1.2rem);
+    }
+
+    .portrait {
+      max-width: 430px;
+      margin: 0;
+      justify-self: end;
+    }
+
+    .portrait img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border: 4px solid rgba(194, 240, 120, 0.45);
+      border-radius: 50%;
+      background: #f7f7f7;
+      object-fit: cover;
+      object-position: center 30%;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.2);
+    }
+
+    .portrait figcaption {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 15px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .portrait figcaption::before {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      content: "";
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      padding: 0 20px;
+      border: 1px solid var(--accent);
+      border-radius: 3px;
+      background: var(--accent);
+      color: #17200f;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 160ms ease, color 160ms ease;
+    }
+
+    .button:hover,
+    .button:focus-visible {
+      background: transparent;
+      color: var(--accent);
+    }
+
+    .button.secondary {
+      border-color: var(--line);
+      background: transparent;
+      color: var(--text);
+    }
+
+    .button.secondary:hover,
+    .button.secondary:focus-visible {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    section {
+      padding-block: 86px;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-heading {
+      margin-bottom: 35px;
+    }
+
+    .section-heading h2 {
+      margin-bottom: 8px;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 550;
+      letter-spacing: -0.055em;
+      line-height: 1.15;
+    }
+
+    .section-heading p,
+    .about-copy {
+      max-width: 650px;
+      color: var(--muted);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(230px, 0.9fr);
+      gap: 56px;
+      align-items: start;
+    }
+
+    .about-copy {
+      margin: 0;
+      font-size: 1.08rem;
+    }
+
+    .focus-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .focus-item {
+      min-height: 86px;
+      display: flex;
+      align-items: center;
+      padding: 17px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.02);
+      color: #dce4d9;
+      font-size: 0.92rem;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .skill-group {
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.02);
+      transition: border-color 160ms ease, transform 160ms ease;
+    }
+
+    .skill-group:hover {
+      transform: translateY(-2px);
+      border-color: rgba(194, 240, 120, 0.45);
+    }
+
+    .skill-group h3 {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 16px;
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 650;
+    }
+
+    .skill-category-icon {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 1px solid rgba(194, 240, 120, 0.2);
+      border-radius: 10px;
+      background: rgba(194, 240, 120, 0.08);
+    }
+
+    .skill-category-icon svg {
+      width: 19px;
+      height: 19px;
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.7;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .skill-tags > span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px 6px 7px;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      color: #dce4d9;
+      font-size: 0.84rem;
+    }
+
+    .skill-icon {
+      width: 23px;
+      height: 23px;
+      display: grid;
+      flex: 0 0 auto;
+      place-items: center;
+      border-radius: 6px;
+      background: rgba(194, 240, 120, 0.12);
+      color: var(--accent);
+      font-size: 0.59rem;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .contact-panel {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 30px;
+      padding: 35px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: linear-gradient(125deg, rgba(194, 240, 120, 0.09), rgba(255, 255, 255, 0.015));
+    }
+
+    .contact-panel h2 {
+      margin-bottom: 10px;
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      letter-spacing: -0.05em;
+    }
+
+    .contact-panel p {
+      max-width: 480px;
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .contact-details {
+      display: grid;
+      gap: 8px;
+      margin-top: 22px;
+    }
+
+    .contact-details a {
+      width: fit-content;
+      color: var(--text);
+      font-size: 0.94rem;
+      text-decoration-color: rgba(240, 243, 237, 0.35);
+      text-underline-offset: 4px;
+    }
+
+    .contact-details a:hover,
+    .contact-details a:focus-visible {
+      color: var(--accent);
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding-block: 25px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    footer a {
+      text-decoration: none;
+    }
+
+    footer a:hover,
+    footer a:focus-visible {
+      color: var(--accent);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    @media (max-width: 680px) {
+      .wrap {
+        width: min(var(--width), calc(100% - 36px));
+      }
+
+      .topbar {
+        min-height: 72px;
+      }
+
+      nav {
+        gap: 16px;
+      }
+
+      nav a {
+        font-size: 0.82rem;
+      }
+
+      .hero {
+        min-height: 550px;
+        grid-template-columns: 1fr;
+        gap: 35px;
+        padding-block: 75px;
+      }
+
+      .portrait {
+        width: min(100%, 430px);
+        justify-self: start;
+      }
+
+      section {
+        padding-block: 65px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-panel {
+        align-items: start;
+        flex-direction: column;
+        padding: 25px;
+      }
+    }
+
+    @media (max-width: 410px) {
+      .brand {
+        font-size: 0.82rem;
+      }
+
+      nav {
+        gap: 11px;
+      }
+
+      nav a {
+        font-size: 0.76rem;
+      }
+
+      .focus-list {
+        grid-template-columns: 1fr;
+      }
+
+      footer {
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="#home" aria-label="Killu Bhanu Prasad home">Killu Bhanu Prasad<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#focus">Focus</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="wrap hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow">Forward Deployed Engineer</p>
+        <h1>Killu Bhanu <span>Prasad</span></h1>
+        <p class="hero-copy">
+          I connect engineering with real-world needs—working with people to understand complex
+          challenges and turn them into practical software solutions.
+        </p>
+        <div class="actions">
+          <a class="button" href="#contact">Get in touch</a>
+          <a class="button secondary" href="#about">About me</a>
+        </div>
+      </div>
+      <figure class="portrait">
+        <img src="assets/profile-photo.png" alt="Portrait of Killu Bhanu Prasad wearing a black suit and white shirt">
+        <figcaption>Forward Deployed Engineer</figcaption>
+      </figure>
+    </div>
+
+    <section id="about">
+      <div class="wrap about-grid">
+        <div>
+          <div class="section-heading">
+            <p class="eyebrow">About</p>
+            <h2>Engineering, close to the problem.</h2>
+          </div>
+          <p class="about-copy">
+            As a Forward Deployed Engineer, I connect technical problem-solving with real user
+            needs. I enjoy learning how a problem works on the ground, collaborating with the
+            people closest to it, and helping shape a solution that can be put to work.
+          </p>
+        </div>
+        <div class="focus-list" id="focus" aria-label="Areas of focus">
+          <div class="focus-item">Understanding user needs</div>
+          <div class="focus-item">Building practical solutions</div>
+          <div class="focus-item">Working across teams</div>
+          <div class="focus-item">Turning feedback into improvements</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Technical skills</p>
+          <h2>Full-Stack Development</h2>
+          <p>A starter skills list covering common frontend, backend, data, and development tools.</p>
+        </div>
+        <div class="skills-grid">
+          <article class="skill-group">
+            <h3>
+              <span class="skill-category-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="13" rx="1.5"></rect><path d="M8 21h8m-4-4v4"></path></svg>
+              </span>
+              Frontend
+            </h3>
+            <div class="skill-tags">
+              <span><span class="skill-icon" aria-hidden="true">H5</span>HTML</span>
+              <span><span class="skill-icon" aria-hidden="true">C3</span>CSS</span>
+              <span><span class="skill-icon" aria-hidden="true">JS</span>JavaScript</span>
+              <span><span class="skill-icon" aria-hidden="true">R</span>React</span>
+              <span><span class="skill-icon" aria-hidden="true">UI</span>Responsive Design</span>
+            </div>
+          </article>
+          <article class="skill-group">
+            <h3>
+              <span class="skill-category-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6" rx="1.5"></rect><rect x="4" y="14" width="16" height="6" rx="1.5"></rect><path d="M7.5 7h.01M7.5 17h.01M11 7h5m-5 10h5"></path></svg>
+              </span>
+              Backend
+            </h3>
+            <div class="skill-tags">
+              <span><span class="skill-icon" aria-hidden="true">N</span>Node.js</span>
+              <span><span class="skill-icon" aria-hidden="true">Ex</span>Express.js</span>
+              <span><span class="skill-icon" aria-hidden="true">API</span>REST APIs</span>
+            </div>
+          </article>
+          <article class="skill-group">
+            <h3>
+              <span class="skill-category-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="7.5" ry="3"></ellipse><path d="M4.5 5v7c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V5m-15 7v7c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-7"></path><path d="M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3"></path></svg>
+              </span>
+              Databases
+            </h3>
+            <div class="skill-tags">
+              <span><span class="skill-icon" aria-hidden="true">SQL</span>SQL</span>
+              <span><span class="skill-icon" aria-hidden="true">M</span>MongoDB</span>
+            </div>
+          </article>
+          <article class="skill-group">
+            <h3>
+              <span class="skill-category-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 5-5m-5 5-5-5"></path><path d="M5 14v6h14v-6"></path></svg>
+              </span>
+              Tools &amp; Delivery
+            </h3>
+            <div class="skill-tags">
+              <span><span class="skill-icon" aria-hidden="true">G</span>Git</span>
+              <span><span class="skill-icon" aria-hidden="true">GH</span>GitHub</span>
+              <span><span class="skill-icon" aria-hidden="true">Go</span>Deployment</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact-panel">
+          <div>
+            <p class="eyebrow">Contact</p>
+            <h2>Have a problem to solve?</h2>
+            <p>I’d be glad to hear about it. Reach out by email or phone.</p>
+            <div class="contact-details">
+              <a href="mailto:bhanukillu@gmail.com">bhanukillu@gmail.com</a>
+              <a href="tel:8985519063">8985519063</a>
+            </div>
+          </div>
+          <div class="actions">
+            <a class="button" href="mailto:bhanukillu@gmail.com">Email me</a>
+            <a class="button secondary" href="tel:8985519063">Call me</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© <span id="year">2026</span> Killu Bhanu Prasad</span>
+    <a href="#home">Back to top ↑</a>
+  </footer>
+</body>
+</html>
